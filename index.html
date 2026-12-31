@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Travaux cloison et cuisine</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
 <style>
 /* VOICE: atelier, précis, calme — une feuille de plan qu'on imprime et qu'on pose sur l'établi.
    IDEA: la page se comporte comme un plan de menuisier : cartouche, vues cotées, nomenclature, gamme de montage.
@@ -89,11 +89,11 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
 @media(max-width:520px){.photos{grid-template-columns:minmax(0,1fr)}}
 .photos figure{margin:0;display:grid;gap:6px;align-content:start}
 .photos img{display:block;width:100%;height:auto;border:1px solid var(--line)}
-.photos figcaption{color:var(--muted);font-size:15px}
+.photos figcaption{color:light-dark(#6b3fa0,#c9adf5);font-style:italic;font-size:16px}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin-top:24px}
 .ba figure{margin:0;display:grid;gap:6px;align-content:start}
 .ba img{display:block;width:100%;height:auto;border:1px solid var(--line)}
-.ba figcaption{font-size:16px}
+.ba figcaption{color:light-dark(#6b3fa0,#c9adf5);font-style:italic;font-size:16px}
 .photos{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1000px){.photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.ba,.photos{grid-template-columns:minmax(0,1fr)}}
@@ -154,6 +154,11 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 .sec:nth-of-type(even){background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
 #p5{min-width:0}
 @media(max-width:760px){.sec .part{font-size:25px;gap:12px}.sec>summary{min-height:68px;padding-block:14px}.nav button{padding-right:16px}}
+mark{background:light-dark(#ffe37a,#6b5600);color:inherit;font-weight:700;padding:.06em .28em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.d{background:light-dark(#ffd0c7,#7a2415)}
+.nav a,.nav button,.more>summary,button,th{font-family:"Archivo Narrow","Arial Narrow",system-ui,sans-serif}
+.nav a,.nav button{font-size:17px;letter-spacing:.01em}
+td,mark{font-variant-numeric:tabular-nums}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -207,15 +212,15 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <p class="hint">Toucher un plan ou une photo pour l'agrandir.</p><section class="check" style="margin-top:24px">
     <h2>À vérifier</h2>
     <ul>
-      <li><strong>Câbles</strong> : couper le courant, passer le détecteur sur les deux faces. Déplacer toute prise ou interrupteur au-dessus de 995.</li>
-      <li><strong>Tuyaux du radiateur</strong> : peut-être dans la dalle. Les repérer avant de percer. Au moindre doute, <strong>ne pas percer</strong> : coller le rail (colle PU) sur la dalle nue.</li>
-      <li><strong>Stabilité</strong> : ne pas s'appuyer sur le muret avant la pose du meuble d'angle.</li>
+      <li><strong>Câbles</strong> : <mark class="d">couper le courant</mark>, passer le détecteur sur les deux faces. Déplacer toute prise ou interrupteur au-dessus de 995.</li>
+      <li><strong>Tuyaux du radiateur</strong> : peut-être dans la dalle. Les repérer avant de percer. Au moindre doute, <mark class="d">ne pas percer</mark> : coller le rail (colle PU) sur la dalle nue.</li>
+      <li><strong>Stabilité</strong> : <mark class="d">ne pas s'appuyer sur le muret</mark> avant la pose du meuble d'angle.</li>
       <li><strong>Longueur réelle</strong> de la cloison à mesurer (plan : 650). Muret neuf = 1 287 − cette longueur.</li>
     </ul>
   </section><div class="view">
     <div class="cap"><h2>Plan coté, vu depuis le salon</h2><span>Hachures : muret neuf. Rouge : partie à enlever.</span></div>
     <div class="scroll"><svg id="p4" viewBox="-1180 -2700 2980 3150" role="img" aria-label="Élévation de la cloison à couper et du muret neuf"></svg></div>
-  </div><p><strong>Point 0</strong> : l'angle entre la cloison et le mur de droite de la cuisine. Tout se mesure depuis ce point : 650 gardés + 637 neufs = <strong>1 287</strong>, la longueur du futur meuble d'angle.</p><div class="view">
+  </div><p><strong>Point 0</strong> : l'angle entre la cloison et le mur de droite de la cuisine. Tout se mesure depuis ce point : 650 gardés + 637 neufs = <mark>1 287</mark>, la longueur du futur meuble d'angle.</p><div class="view">
     <div class="cap"><h2>Les autres angles</h2><span>Rouge : à retirer. Bleu : muret neuf, lisse comprise.</span></div>
     <div class="photos">
     <figure><img src="cloison-2.jpg?v=3" width="1080" height="1440" loading="lazy" alt="Cloison vue du salon de biais, partie haute à retirer en rouge, muret neuf en bleu"><figcaption>Depuis le salon, de biais</figcaption></figure>
@@ -223,8 +228,8 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
     <figure><img src="cloison-4.jpg?v=3" width="1080" height="1440" loading="lazy" alt="Cloison vue de la cuisine, partie haute à retirer en rouge, muret neuf en bleu, prise en jaune"><figcaption>Depuis la cuisine, de face. Jaune : prise à prévoir</figcaption></figure>
     </div>
     <ul class="tight">
-      <li>Tracés indicatifs : <strong>les mesures sur place font foi</strong>.</li>
-      <li>Côté salon, le mur à gauche du rouge <strong>reste</strong>. Mesurer côté cuisine, reporter côté salon depuis le bout libre.</li>
+      <li>Tracés indicatifs : <mark>les mesures sur place font foi</mark>.</li>
+      <li>Côté salon, le mur à gauche du rouge <mark>reste</mark>. Mesurer côté cuisine, reporter côté salon depuis le bout libre.</li>
     </ul>
   </div>
 </div></details>
@@ -235,7 +240,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
       
       <ol class="steps">
         <li>Protéger sol et radiateur. Déposer la plinthe du bout.</li>
-        <li>Tracer à <strong>995 du sol</strong>, de niveau, sur les deux faces.</li>
+        <li>Tracer à <mark>995 du sol</mark>, de niveau, sur les deux faces.</li>
         <li>Couper : le trait, la verticale au point 0, puis sous le plafond.</li>
         <li>Retirer le haut et le rail du plafond. Reboucher.</li>
         <li><strong>Renfort</strong> : vider le carton sur 45 de profondeur, y coller un tasseau d'environ 35 × 45, visser à travers les plaques tous les 200.</li>
@@ -253,28 +258,28 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <div>
       
       <ol class="steps">
-        <li>Tracer dans l'alignement, jusqu'à <strong>1 287 du point 0</strong>.</li>
+        <li>Tracer dans l'alignement, jusqu'à <mark>1 287 du point 0</mark>.</li>
         <li>Découper le lino sous le rail. Garder les chutes.</li>
         <li><strong>Ossature 30 × 45</strong> (30 + 2 × 12,5 = 55) : rail fixé à la dalle, 3 montants. L'arrêter 12,5 avant le bout.</li>
         <li><strong>Renforts</strong> : entretoises à mi-hauteur, équerre au pied du bout libre si on peut percer.</li>
         <li><strong>Prise</strong> : passer la gaine, puis photographier montants et gaine avec un mètre.</li>
         <li><strong>BA 13 haute dureté</strong> : deux faces et bout. Cornière d'angle.</li>
-        <li><strong>Lisse</strong> sur les 1 287, collée et vissée. Dessus à 1 040, de niveau.</li>
+        <li><strong>Lisse</strong> sur les 1 287, collée et vissée. Dessus à <mark>1 040</mark>, de niveau.</li>
         <li>Bandes, enduit, plinthes, raccord de lino.</li>
       </ol>
     </div>
 <div class="stackcol"><div>
       <h2>Prise du robot</h2>
       <ul class="tight">
-        <li>16 A, côté cuisine. Axe à <strong>960 du sol</strong>, <strong>400 du bout libre</strong>.</li>
-        <li>Boîte de <strong>40 de profondeur maximum</strong>.</li>
+        <li>16 A, côté cuisine. Axe à <mark>960 du sol</mark>, <mark>400 du bout libre</mark>.</li>
+        <li>Boîte de <mark>40 de profondeur maximum</mark>.</li>
         <li>Ligne à définir par l'électricien, avant les plaques.</li>
       </ul>
     </div><div>
       <h2>Pourquoi ça tient</h2>
       <ul class="tight">
         <li>Partie neuve : les <strong>montants en bois</strong> portent le bar, pas le plâtre.</li>
-        <li>Partie gardée : le <strong>tasseau de renfort</strong> répartit l'effort. Ne pas le sauter.</li>
+        <li>Partie gardée : le <strong>tasseau de renfort</strong> répartit l'effort. <mark>Ne pas le sauter.</mark></li>
         <li>Contre le basculement : meuble d'angle vissé dans les montants, puis 3 cales en acier sous le bar.</li>
       </ul>
     </div></div>
