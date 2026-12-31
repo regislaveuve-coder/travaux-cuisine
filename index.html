@@ -113,6 +113,13 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
 @media(max-width:760px){.scroll{overflow:hidden}.scroll svg{min-width:0}}
 @media(max-width:600px){.stage{aspect-ratio:1/1}table{font-size:15px}
 .stack.who tr{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:12px}.stack.who td{padding:0}.stack.who td::before{content:none}}
+.more>summary{cursor:pointer;font-weight:600;font-size:18px;min-height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"+";font-size:24px;line-height:1}
+.more[open]>summary::before{content:"−"}
+.more>summary:focus-visible{outline:2px solid var(--dim);outline-offset:2px}
+details.band{padding-block:0}
+details.band[open]{padding-bottom:clamp(24px,4vw,48px)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -121,29 +128,29 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
   <header class="head">
     <div>
       <h1>Ouvrir la cuisine sur le salon</h1>
-      <p class="lede">On enlève le haut d'une cloison, on garde le bas, et on le prolonge par un muret neuf. Un bar en chêne et une cuisine IKEA viendront ensuite.</p>
+      <p class="lede">Couper le haut d'une cloison, garder le bas, le prolonger par un muret neuf.</p>
     </div>
     <div class="cart" aria-label="Cartouche">
       <div>Cloison</div><div>Placopan, épaisseur mesurée 5,5 cm</div>
       <div>Plafond</div><div>2,49 m</div>
-      <div>Cotes</div><div>Photos en cm, plans et textes en mm</div>
+      <div>Cotes</div><div>Photos en cm, le reste en mm</div>
       <div>Page</div><div><a href="#cloison">Travaux</a> · <a href="#bar">Bar</a> · <a href="#cuisine">Cuisine</a></div>
       <div>Date</div><div>31/12/2026</div>
     </div>
   </header>
 
   <section class="ba">
-    <figure><img src="cloison-1.jpg?v=2" width="1080" height="1440" alt="Cloison vue du salon, haut à retirer en rouge, muret neuf en bleu"><figcaption><b>Maintenant.</b> Rouge : à retirer. Bleu : muret à monter.</figcaption></figure>
-    <figure><img src="apres.jpg?v=2" width="1080" height="1440" alt="Simulation après travaux : cuisine ouverte, muret continu avec lisse en bois"><figcaption><b>Après les travaux.</b> Montage indicatif, cuisine représentée vide.</figcaption></figure>
+    <figure><img src="cloison-1.jpg?v=2" width="1080" height="1440" alt="Cloison vue du salon, haut à retirer en rouge, muret neuf en bleu"><figcaption><b>Maintenant</b></figcaption></figure>
+    <figure><img src="apres.jpg?v=2" width="1080" height="1440" alt="Simulation après travaux : cuisine ouverte, muret continu avec lisse en bois"><figcaption><b>Après</b> (montage, cuisine vide)</figcaption></figure>
   </section>
   <div class="two" style="margin-top:28px">
     <div>
-      <h2>Ce qu'il y a à faire</h2>
+      <h2>À faire</h2>
       <ol class="steps">
-        <li><strong>Couper le haut de la cloison</strong> : 65 cm de long, de 99,5 cm du sol jusqu'au plafond.</li>
-        <li><strong>Monter un muret neuf</strong> dans le prolongement : 63,7 cm de long, même épaisseur.</li>
-        <li><strong>Poser une lisse en bois</strong> de 4,5 cm sur toute la longueur (1,287 m). Le muret finit à 1,04 m du sol.</li>
-        <li><strong>Reprendre les finitions</strong> : plafond, mur, muret, plinthes, raccord de lino.</li>
+        <li><strong>Couper le haut</strong> : 65 cm de long, de 99,5 cm au plafond.</li>
+        <li><strong>Monter le muret</strong> : 63,7 cm de long, même épaisseur.</li>
+        <li><strong>Poser la lisse bois</strong> : 1,287 m. Hauteur finie : 1,04 m.</li>
+        <li><strong>Finitions</strong> : plafond, mur, muret, plinthes, lino.</li>
       </ol>
     </div>
     <div>
@@ -152,13 +159,9 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
         <thead><tr><th>Tâche</th><th>Qui</th></tr></thead>
         <tbody>
           <tr><td>Coupe, renfort, muret, lisse</td><td><strong>Vous</strong></td></tr>
-          <tr><td>Prise dans le muret, avant fermeture</td><td>Électricien</td></tr>
-          <tr><td>Lino de réserve pour les raccords</td><td>Fourni par nous</td></tr>
-          <tr><td>Bandes et enduit</td><td>À convenir</td></tr>
-          <tr><td>Peinture</td><td>À convenir</td></tr>
-          <tr><td>Évacuation des gravats</td><td>À convenir</td></tr>
-          <tr><td>Achat du matériel</td><td>À convenir</td></tr>
-          <tr><td>Vider la zone, démonter étagère et lampe</td><td>Nous, avant</td></tr>
+          <tr><td>Enduit, peinture, gravats, achat du matériel</td><td>À convenir</td></tr>
+          <tr><td>Prise dans le muret</td><td>Électricien</td></tr>
+          <tr><td>Vider la zone, étagère, lampe, lino de réserve</td><td>Nous, avant</td></tr>
           <tr><td>Cuisine IKEA, puis bar</td><td>Nous, après</td></tr>
         </tbody>
       </table>
@@ -166,8 +169,7 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
   </div>
 
   <h2 class="part" id="cloison">Les travaux en détail</h2>
-  <p>Sur le plan de l'appartement, la cloison entre la cuisine et le salon fait <strong>650 de long, jusqu'au plafond</strong>, contre le mur de droite de la cuisine. Pour ouvrir la cuisine, on enlève tout le haut et on garde le bas. Le bar fait 1 287 de long, comme le meuble d'angle : on prolonge donc le bas de la cloison par un <strong>muret neuf de 637</strong>, qui s'arrête au même endroit que le meuble d'angle.</p>
-  <p><strong>Point 0</strong> : l'angle où la cloison qui reste pleine hauteur (côté salle de bain) rejoint le mur de droite de la cuisine. Toutes les longueurs du muret et du bar partent de ce point.</p>
+  <p><strong>Point 0</strong> : l'angle entre la cloison et le mur de droite de la cuisine. Tout se mesure depuis ce point : 650 gardés + 637 neufs = <strong>1 287</strong>, la longueur du futur meuble d'angle.</p>
   <div class="view">
     <div class="cap"><h2>Les autres angles</h2><span>Rouge : à retirer. Bleu : muret neuf, lisse comprise.</span></div>
     <div class="photos">
@@ -176,10 +178,8 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
     <figure><img src="cloison-4.jpg?v=2" width="1080" height="1440" loading="lazy" alt="Cloison vue de la cuisine, partie haute à retirer en rouge, muret neuf en bleu, prise en jaune"><figcaption>Depuis la cuisine, de face. Jaune : prise à prévoir</figcaption></figure>
     </div>
     <ul class="tight">
-      <li>Les tracés sur les photos sont indicatifs : <strong>les cotes et les mesures sur place font foi</strong>.</li>
-      <li>Côté salon, le mur continue à gauche de la zone rouge : <strong>il reste en place</strong>. Mesurer la longueur côté cuisine, de l'angle au bout libre, puis la reporter côté salon depuis le bout libre.</li>
-      <li>La cloison gardée est coupée à 995, puis la lisse de 45 la remet au niveau du muret neuf : <strong>1 040 partout</strong>.</li>
-      <li>Le radiateur reste en place, juste sous la coupe : le protéger.</li>
+      <li>Tracés indicatifs : <strong>les mesures sur place font foi</strong>.</li>
+      <li>Côté salon, le mur à gauche du rouge <strong>reste</strong>. Mesurer côté cuisine, reporter côté salon depuis le bout libre.</li>
     </ul>
   </div>
 <p class="hint">Toucher un plan ou une photo pour l'agrandir.</p>
@@ -190,98 +190,92 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
   <section class="check" style="margin-top:24px">
     <h2>Avant de couper et de percer</h2>
     <ul>
-      <li><strong>Câbles et gaines</strong> : couper le courant, passer un détecteur sur les deux faces. Une prise ou un interrupteur au-dessus de 995 sur ces 650 est à déplacer avant la coupe.</li>
-      <li><strong>Tuyaux dans le sol</strong> : le rail du muret se fixe au sol, tout près du radiateur. Ses tuyaux peuvent passer dans la dalle à cet endroit. Les repérer avant de percer (détecteur, plan de chauffage). En cas de doute, <strong>ne pas percer</strong> : coller le rail à la colle PU sur la dalle nue, jamais sur le lino.</li>
-      <li><strong>Muret fragile au début</strong> : une fois le haut coupé, la cloison ne tient plus au plafond. Ne pas s'appuyer dessus avant la pose du meuble d'angle IKEA, qui le bloque.</li>
-      <li><strong>Mesurer</strong> la longueur réelle de la cloison (plan : 650). Épaisseur mesurée : <strong>55</strong>.</li>
+      <li><strong>Câbles</strong> : couper le courant, passer le détecteur sur les deux faces. Déplacer toute prise ou interrupteur au-dessus de 995.</li>
+      <li><strong>Tuyaux du radiateur</strong> : peut-être dans la dalle. Les repérer avant de percer. Au moindre doute, <strong>ne pas percer</strong> : coller le rail (colle PU) sur la dalle nue.</li>
+      <li><strong>Stabilité</strong> : ne pas s'appuyer sur le muret avant la pose du meuble d'angle.</li>
+      <li><strong>Longueur réelle</strong> de la cloison à mesurer (plan : 650). Muret neuf = 1 287 − cette longueur.</li>
     </ul>
   </section>
   <div class="two" style="margin-top:28px">
     <div>
-      <h2>Couper le haut de la cloison</h2>
+      <h2>1. Couper le haut</h2>
       <ol class="steps">
-        <li>Protéger le sol et le radiateur. Déposer la plinthe au bout de la cloison.</li>
-        <li>Tracer un trait de niveau à <strong>995 du sol fini</strong> sur les deux faces, au laser. Avec la lisse de 45, le muret finit à 1 040.</li>
-        <li>Couper le long du trait, puis à la verticale au point 0, puis sous le plafond : scie oscillante ou scie à plaque. Aspirateur et masque.</li>
-        <li>Retirer le haut et le rail du plafond. Reboucher et enduire la saignée au plafond et sur le mur.</li>
-        <li><strong>Renfort en tête</strong> : vider le carton alvéolé sur 45 de profondeur entre les deux peaux de plâtre. Glisser un tasseau à l'épaisseur du vide (environ 35 : cloison de 55, peaux d'environ 10), collé à la colle PU, vissé à travers les peaux tous les 200 (vis plaque). La lisse et le plateau se vissent ensuite dans du bois plein.</li>
+        <li>Protéger sol et radiateur. Déposer la plinthe du bout.</li>
+        <li>Tracer à <strong>995 du sol</strong>, de niveau, sur les deux faces.</li>
+        <li>Couper : le trait, la verticale au point 0, puis sous le plafond.</li>
+        <li>Retirer le haut et le rail du plafond. Reboucher.</li>
+        <li><strong>Renfort</strong> : vider le carton sur 45 de profondeur, y coller un tasseau d'environ 35 × 45, visser à travers les plaques tous les 200.</li>
       </ol>
     </div>
     <div>
-      <h2>Monter le muret neuf de 637</h2>
+      <h2>2. Monter le muret</h2>
       <ol class="steps">
-        <li>Tracer au sol, dans l'alignement exact de la cloison, jusqu'à <strong>1 287 du point 0</strong> : c'est le bout du meuble d'angle avec son panneau. Longueur du muret neuf = 1 287 − longueur réelle de la cloison.</li>
-        <li>Le sol est en lino : <strong>le découper à l'emplacement du rail</strong> pour fixer sur la dalle. Garder les chutes. Du lino de réserve est disponible pour les raccords.</li>
-        <li>Ossature en tasseaux de sapin : rail bas chevillé dans la dalle, un montant vissé sur la tranche de la cloison coupée, un au milieu, un au bout libre. <strong>Tasseaux de 30 × 45</strong> : 30 + 2 plaques de 12,5 = 55, même nu que la cloison. Arrêter l'ossature <strong>12,5 avant 1 287</strong> : la plaque du bout finit la longueur.</li>
-        <li><strong>Renforcer pour le bar</strong> : une entretoise vissée entre les montants à mi-hauteur, et une équerre métallique au pied du montant libre, vissée dans la dalle si on peut percer.</li>
-        <li><strong>Prise côté cuisine</strong> : passer la gaine avant de fermer. Voir ci-dessous.</li>
-        <li><strong>Avant de fermer</strong>, noter la position des montants et de la gaine (photo avec un mètre) : le meuble d'angle IKEA se vissera dans les montants, sans toucher la gaine.</li>
-        <li>Visser une plaque de plâtre <strong>BA 13 haute dureté</strong> de chaque côté et sur le bout libre, puis la cornière d'angle.</li>
-        <li>Poser la lisse bois de 45 sur toute la longueur (1 287), collée et vissée dans le renfort de la cloison et dans l'ossature. Dessus à 1 040, de niveau.</li>
-        <li>Bandes et enduit, en insistant sur la jonction entre l'ancien et le neuf. Reposer les plinthes.</li>
+        <li>Tracer dans l'alignement, jusqu'à <strong>1 287 du point 0</strong>.</li>
+        <li>Découper le lino sous le rail. Garder les chutes.</li>
+        <li><strong>Ossature 30 × 45</strong> (30 + 2 × 12,5 = 55) : rail fixé à la dalle, 3 montants. L'arrêter 12,5 avant le bout.</li>
+        <li><strong>Renforts</strong> : entretoises à mi-hauteur, équerre au pied du bout libre si on peut percer.</li>
+        <li><strong>Prise</strong> : passer la gaine, puis photographier montants et gaine avec un mètre.</li>
+        <li><strong>BA 13 haute dureté</strong> : deux faces et bout. Cornière d'angle.</li>
+        <li><strong>Lisse</strong> sur les 1 287, collée et vissée. Dessus à 1 040, de niveau.</li>
+        <li>Bandes, enduit, plinthes, raccord de lino.</li>
       </ol>
     </div>
   </div>
   <div class="two" style="margin-top:28px">
     <div>
-      <h2>Prise pour le robot de cuisine</h2>
+      <h2>Prise du robot</h2>
       <ul class="tight">
-        <li>Une prise 16 A côté cuisine, dans le muret neuf, entre le plan de travail (918) et le bar.</li>
-        <li>Axe à environ <strong>960 du sol</strong> et <strong>400 du bout libre</strong>, entre deux montants.</li>
-        <li>Boîte pour cloison creuse de <strong>40 de profondeur maximum</strong> : il n'y a que 42 entre les deux plaques, face comprise.</li>
-        <li>Alimentation et raccordement : à définir et à faire par un électricien, avant la pose des plaques.</li>
+        <li>16 A, côté cuisine. Axe à <strong>960 du sol</strong>, <strong>400 du bout libre</strong>.</li>
+        <li>Boîte de <strong>40 de profondeur maximum</strong>.</li>
+        <li>Ligne à définir par l'électricien, avant les plaques.</li>
       </ul>
     </div>
     <div>
-      <h2>Ce qui rend le muret résistant</h2>
+      <h2>Pourquoi ça tient</h2>
       <ul class="tight">
-        <li>Dans la partie neuve, le poids du bar descend par la lisse, puis par les <strong>montants en bois</strong>, jusqu'à la dalle. Le plâtre ne porte rien.</li>
-        <li>Dans la partie gardée, c'est le tasseau encastré en tête qui répartit l'effort : <strong>ne pas sauter ce renfort</strong>.</li>
-        <li>La plaque haute dureté résiste aux coups de pied et de tabouret.</li>
-        <li>Le meuble d'angle vissé dans les montants empêche le muret de bouger.</li>
-        <li>Les 3 cales en acier du bar l'empêchent de basculer quand on s'accoude.</li>
+        <li>Partie neuve : les <strong>montants en bois</strong> portent le bar, pas le plâtre.</li>
+        <li>Partie gardée : le <strong>tasseau de renfort</strong> répartit l'effort. Ne pas le sauter.</li>
+        <li>Contre le basculement : meuble d'angle vissé dans les montants, puis 3 cales en acier sous le bar.</li>
       </ul>
     </div>
   </div>
   <div style="max-width:860px">
     <div class="view">
-      <div class="cap"><h2>Renfort : tête de la cloison coupée</h2><span>Coupe en travers, échelle agrandie.</span></div>
+      <div class="cap"><h2>Le renfort en coupe</h2></div>
       <div class="scroll"><svg id="p5" viewBox="-240 -375 900 435" role="img" aria-label="Coupe du tasseau encastré en tête de cloison"></svg></div>
     </div>
   </div>
   <div class="two" style="margin-top:28px">
     <div>
-      <h2>Matériel cloison et muret</h2>
+      <h2>Matériel</h2>
       <table class="stack">
         <thead><tr><th>Pièce</th><th>Qté</th><th>Détail</th></tr></thead>
         <tbody>
           <tr><td>Tasseaux sapin</td><td class="n">5 m</td><td>30 × 45. Rail bas 624, 3 montants de 950, 2 entretoises.</td></tr>
-          <tr><td>Plaque BA 13 haute dureté</td><td class="n">1</td><td>120 × 250, recoupée pour les deux faces (637 × 995) et le bout libre.</td></tr>
-          <tr><td>Lisse de tête</td><td class="n">1</td><td>1 287 × 55 × 45 (pièce B du bar).</td></tr>
-          <tr><td>Équerre métallique</td><td class="n">1</td><td>Environ 50 × 50, pied du montant libre.</td></tr>
-          <tr><td>Prise</td><td class="n">1</td><td>16 A, boîte cloison creuse de 40, gaine. À voir avec l'électricien.</td></tr>
-          <tr><td>Chevilles sol</td><td class="n">3</td><td>Béton Ø 6 + vis 6 × 60, pour le rail bas.</td></tr>
-          <tr><td>Vis bois</td><td class="n">10</td><td>5 × 70 : montant sur la cloison coupée, lisse sur l'ossature.</td></tr>
+          <tr><td>Plaque BA 13 haute dureté</td><td class="n">1</td><td>120 × 250, à recouper : 2 × (637 × 995) et le bout.</td></tr>
+          <tr><td>Lisse de tête</td><td class="n">1</td><td>1 287 × 55 × 45.</td></tr>
+          <tr><td>Équerre métallique</td><td class="n">1</td><td>50 × 50, pied du bout libre.</td></tr>
+          <tr><td>Prise</td><td class="n">1</td><td>16 A, boîte de 40, gaine.</td></tr>
+          <tr><td>Chevilles sol</td><td class="n">3</td><td>Béton Ø 6, vis 6 × 60.</td></tr>
+          <tr><td>Vis bois</td><td class="n">10</td><td>5 × 70 : montant, lisse.</td></tr>
           <tr><td>Vis plaque</td><td class="n">40</td><td>TTPC 25.</td></tr>
-          <tr><td>Cornière d'angle</td><td class="n">1</td><td>1 m, pour le bout libre du muret.</td></tr>
+          <tr><td>Cornière d'angle</td><td class="n">1</td><td>1 m, bout libre.</td></tr>
           <tr><td>Finitions</td><td class="n">—</td><td>Bande à joint, enduit, colle PU, peinture.</td></tr>
         </tbody>
       </table>
     </div>
     <div>
       <h2>Outils</h2>
-      <ul class="tight">
-        <li>Détecteur de câbles, niveau laser, mètre, crayon.</li>
-        <li>Scie oscillante avec lame plâtre, ou scie à plaque. Cutter.</li>
-        <li>Visseuse, perforateur pour le sol.</li>
-        <li>Aspirateur, masque FFP2, lunettes, bâche au sol.</li>
-      </ul>
+      <p>Détecteur de câbles, laser, mètre. Scie oscillante (lame plâtre) ou scie à plaque, cutter. Visseuse, perforateur. Aspirateur, masque FFP2, lunettes, bâche.</p>
     </div>
   </div>
 
   <h2 class="part" id="bar">Le bar, posé plus tard</h2>
-  <p>Fabriqué et posé par nous, après la cuisine. À lire seulement pour comprendre à quoi sert le muret.</p>
+  <p>Fait par nous, après la cuisine. Plateau chêne de 1 285 × 315, dessus à 1 078.</p>
+</div>
 
+<details class="band more">
+  <summary>Voir les plans et le montage du bar</summary>
   <section class="check" style="margin-top:24px">
     <h2>À mesurer avant de couper le plateau</h2>
     <ul>
@@ -307,18 +301,13 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
     <div class="cap"><h2>Bar 3. Vue de face, côté salon</h2><span>Cales et équerre cachées derrière le muret, en pointillés.</span></div>
     <div class="scroll"><svg id="v3" viewBox="-640 -1760 2160 1960" role="img" aria-label="Vue de face côté salon cotée"></svg></div>
   </div>
-</div>
 
-<div class="band">
   <h2>Nomenclature du bar</h2>
   <table class="stack">
     <thead><tr><th>Rep.</th><th>Pièce</th><th>Qté</th><th>Dimensions</th><th>Matière et finition</th></tr></thead>
     <tbody id="bom"></tbody>
   </table>
-</div>
-
-<div class="band">
-  <div class="two">
+  <div class="two" style="margin-top:28px">
     <div>
       <h2>Ordre de montage du bar</h2>
       <ol class="steps">
@@ -336,22 +325,19 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
     </div>
     <div>
       <h2>Pourquoi c'est monté comme ça</h2>
-      <p class="warn">D'après la notice descriptive de l'appartement (§ 1.4.1), le muret est en <strong>Placopan de 50</strong> : deux plaques de plâtre sur une âme en carton alvéolé. Une console vissée dedans s'arracherait au premier appui.</p>
-      <p>Le muret ne fait donc que <strong>porter le plateau par le dessus</strong>, en appui. Ce qui l'empêche de basculer quand on s'accoude côté salon, ce sont les 3 cales vissées dans le plan de travail de la cuisine, lui-même posé sur le meuble d'angle. Rien n'est vissé en porte-à-faux dans le plâtre.</p>
-      <p>La lisse bois de 45, posée en tête après la coupe sur les 1 287, sert d'accroche au plateau. Le muret neuf en ossature bois est plus solide que le Placopan.</p>
-      <p>Objectif de tenue : 100 kg appuyés au bord du plateau.</p>
-      <p>La niche de 122 de haut sous le débord cuisine sert aux épices et aux huiles. Le fond du plan de travail sur 160 n'est plus utilisable pour travailler.</p>
+      <p class="warn">La cloison est en <strong>Placopan de 50</strong> (plâtre sur carton alvéolé, notice § 1.4.1) : une console vissée dedans s'arracherait.</p>
+      <p>Le muret <strong>porte par le dessus</strong>. Les 3 cales vissées dans le plan de travail empêchent le plateau de basculer. Objectif : 100 kg au bord.</p>
+      <p>Niche de 122 sous le débord cuisine, pour épices et huiles : 160 de plan de travail en moins.</p>
     </div>
   </div>
-</div>
+</details>
 
 <div class="band">
   <h2 class="part" id="cuisine">La cuisine IKEA, pour information</h2>
-  <p>Posée après le muret. Rien à faire ici pendant les travaux de cloison. Projet complet&nbsp;: <a href="https://kitchen.planner.ikea.com/fr/fr/planner/9CD1C88D-E689-460D-A60F-0C321D0E6D85/">ouvrir dans le planner IKEA</a>, de préférence sur PC.</p>
+  <p>Posée après le muret. <a href="https://kitchen.planner.ikea.com/fr/fr/planner/9CD1C88D-E689-460D-A60F-0C321D0E6D85/">Ouvrir dans le planner IKEA</a>, de préférence sur PC.</p>
   <section class="sum">
-    <div><b>Mur de droite et muret</b> : meuble d'angle ME 189 le long du muret, plaque à induction, four, frigo 600 en niche de 615 × 1 880.</div>
-    <div><b>Mur de la façade</b> : évier KILSVIKEN 72 × 46 (cuve sur le meuble évier, égouttoir au-dessus du lave-vaisselle) et lave-vaisselle, deux meubles hauts au-dessus, placard technique à l'entrée.</div>
-    <div><b>Mini-bar</b> : plateau posé sur le muret (dessus à 1 078), 100 de débord au salon, 160 au-dessus du plan de travail de la cuisine. Cloison de 55 d'épaisseur.</div>
+    <div><b>Mur de droite</b> : meuble d'angle ME 189, plaque induction, four, frigo 600 (niche 615 × 1 880).</div>
+    <div><b>Façade</b> : évier KILSVIKEN 72 × 46, lave-vaisselle sous l'égouttoir, deux meubles hauts, placard technique.</div>
   </section>
 
   <div class="view">
@@ -369,7 +355,7 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
     <div class="stage" id="stage"><canvas id="c3d" aria-label="Maquette 3D de la cuisine"></canvas><p class="load" id="load">Chargement de la 3D…</p>
       <div class="zoom" role="group" aria-label="Zoom 3D"><button id="z-in" aria-label="Zoomer">+</button><button id="z-out" aria-label="Dézoomer">−</button><button id="z-0" aria-label="Revenir à la vue de départ">↺</button></div>
       <button class="touch3d" id="t3d" hidden>Toucher pour tourner la 3D</button></div>
-    <p class="small">Meubles d'après le planner IKEA, à quelques centimètres près. Le radiateur est placé d'après les mesures relevées sur place.</p>
+    <p class="small">Meubles à quelques centimètres près.</p>
   </div>
 
   <div class="view">
@@ -377,6 +363,8 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
     <div class="scroll"><svg id="p1" viewBox="-700 -1500 6100 4500" role="img" aria-label="Plan de dessus coté de la cuisine"></svg></div>
   </div>
 
+  <details class="more">
+  <summary>Voir les élévations, l'électricité et la fixation du meuble d'angle</summary>
   <div class="two">
     <div class="view">
       <div class="cap"><h2>Élévation du mur droit</h2><span>Angle, plaque, four, frigo. Panneau entre four et frigo : 62 × 220 dans la liste IKEA, à recouper à 1 880 sous ME 303.</span></div>
@@ -415,7 +403,8 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
       <div class="cap"><h2>Meuble d'angle vissé</h2><span>Vue de dessus, au niveau du meuble.</span></div>
       <div class="scroll"><svg id="p6" viewBox="-480 -330 2020 1130" role="img" aria-label="Vue de dessus des vis du meuble d'angle"></svg></div>
     </div>
-  <p>À la pose de la cuisine, <strong>visser le meuble d'angle ME 189</strong> au mur de droite (2 vis + chevilles) et dans les montants du muret neuf (2 vis 4 × 40 à travers le fond). Plan de travail, meuble et muret font alors un seul bloc.</p>
+  <p><strong>ME 189</strong> : 2 vis + chevilles dans le mur de droite, 2 vis 4 × 40 à travers le fond dans les montants du muret.</p>
+  </details>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
