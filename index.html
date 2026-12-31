@@ -120,40 +120,74 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
 .more>summary:focus-visible{outline:2px solid var(--dim);outline-offset:2px}
 details.band{padding-block:0}
 details.band[open]{padding-bottom:clamp(24px,4vw,48px)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.band.top{padding-bottom:16px}.band.top .head{border-bottom:0;padding-bottom:0}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink)}
+.nav>div{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;overflow-x:auto;scrollbar-width:none}
+.nav>div::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;align-items:center;gap:7px;min-height:52px;padding:0 13px;color:var(--bg);text-decoration:none;font-weight:600;font-size:16px;border-bottom:4px solid transparent}
+.nav a:first-child{margin-left:-13px}
+.nav a b{opacity:.65}
+.nav a.on{border-color:var(--bg)}.nav a.on.red{border-color:#ff6a54}.nav a.on.blue{border-color:#5aa2ff}
+.nav a:focus-visible{outline:2px solid var(--bg);outline-offset:-4px}
+.sec{border-top:1px solid var(--line)}
+.sec:nth-of-type(even){background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.sec>.band{padding-block:clamp(32px,5vw,56px)}
+.sec .part{display:flex;align-items:center;gap:14px;margin:0 0 24px;padding:0;border:0}
+.num{flex:none;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:4px;background:var(--ink);color:var(--bg);font-size:.8em}
+.red .num,.safe .num{background:#d62818;color:#fff}.blue .num{background:#145fbe;color:#fff}
+.later .num{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.sec .ba{margin-top:0}.sec .two{margin-top:28px}.sec .part+.two{margin-top:0}
+.sec .check{margin-top:0!important}.two>.view{margin-top:0;align-content:start}
+.stackcol{display:grid;gap:28px;align-content:start}
+.more>summary{background:var(--bg)}.more[open]>summary{margin-bottom:24px}
+.sec>summary{cursor:pointer;list-style:none;max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,32px) max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;-webkit-tap-highlight-color:transparent}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary .part{margin:0}
+.sec>summary::after{content:"";flex:none;width:13px;height:13px;margin-right:6px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}
+.sec[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.sec>summary:focus-visible{outline:2px solid var(--dim);outline-offset:-4px}
+.sec>.band{padding-top:0}
+.sec>.band>.two:first-child,.sec>.band>.sum{margin-top:0}
+.nav button{flex:none;margin-left:auto;min-height:52px;padding:0 0 0 13px;border:0;background:none;color:var(--bg);font:600 15px "Source Sans 3",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.sec:nth-of-type(even){background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+#p5{min-width:0}
+@media(max-width:760px){.sec .part{font-size:25px;gap:12px}.sec>summary{min-height:68px;padding-block:14px}.nav button{padding-right:16px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="band">
-  <header class="head">
+<div class="band top">
+<header class="head">
     <div>
       <h1>Ouvrir la cuisine sur le salon</h1>
       <p class="lede">Couper le haut d'une cloison, garder le bas, le prolonger par un muret neuf.</p>
     </div>
     <div class="cart" aria-label="Cartouche">
-      <div>Cloison</div><div>Placopan, épaisseur mesurée 5,5 cm</div>
-      <div>Plafond</div><div>2,49 m</div>
+      <div>Cloison</div><div>Placopan, épaisseur mesurée 5,5 cm</div>
+      <div>Plafond</div><div>2,49 m</div>
       <div>Cotes</div><div>Photos en cm, le reste en mm</div>
-      <div>Page</div><div><a href="#cloison">Travaux</a> · <a href="#bar">Bar</a> · <a href="#cuisine">Cuisine</a></div>
       <div>Date</div><div>31/12/2026</div>
     </div>
   </header>
-
-  <section class="ba">
+</div>
+<nav class="nav" aria-label="Parties"><div><a href="#apercu" class=""><b>1</b>Aperçu</a><a href="#avant" class="safe"><b>2</b>Avant</a><a href="#couper" class="red"><b>3</b>Couper</a><a href="#muret" class="blue"><b>4</b>Muret</a><a href="#materiel" class=""><b>5</b>Matériel</a><a href="#bar" class="later"><b>6</b>Bar</a><a href="#cuisine" class="later"><b>7</b>Cuisine</a><button id="all" type="button">Tout fermer</button></div></nav>
+<details class="sec " id="apercu" open><summary><h2 class="part"><b class="num">1</b>Vue d'ensemble</h2></summary><div class="band">
+<section class="ba">
     <figure><img src="cloison-1.jpg?v=2" width="1080" height="1440" alt="Cloison vue du salon, haut à retirer en rouge, muret neuf en bleu"><figcaption><b>Maintenant</b></figcaption></figure>
     <figure><img src="apres.jpg?v=2" width="1080" height="1440" alt="Simulation après travaux : cuisine ouverte, muret continu avec lisse en bois"><figcaption><b>Après</b> (montage, cuisine vide)</figcaption></figure>
-  </section>
-  <div class="two" style="margin-top:28px">
-    <div>
+  </section><div class="two">
+<div>
       <h2>À faire</h2>
       <ol class="steps">
-        <li><strong>Couper le haut</strong> : 65 cm de long, de 99,5 cm au plafond.</li>
-        <li><strong>Monter le muret</strong> : 63,7 cm de long, même épaisseur.</li>
-        <li><strong>Poser la lisse bois</strong> : 1,287 m. Hauteur finie : 1,04 m.</li>
-        <li><strong>Finitions</strong> : plafond, mur, muret, plinthes, lino.</li>
+        <li><strong>Couper le haut</strong> : 65 cm de long, de 99,5 cm au plafond.</li>
+        <li><strong>Monter le muret</strong> : 63,7 cm de long, même épaisseur.</li>
+        <li><strong>Poser la lisse bois</strong> : 1,287 m. Hauteur finie : 1,04 m.</li>
+        <li><strong>Finitions</strong> : plafond, mur, muret, plinthes, lino.</li>
       </ol>
     </div>
-    <div>
+<div>
       <h2>Qui fait quoi</h2>
       <table class="stack who">
         <thead><tr><th>Tâche</th><th>Qui</th></tr></thead>
@@ -166,124 +200,125 @@ details.band[open]{padding-bottom:clamp(24px,4vw,48px)}
         </tbody>
       </table>
     </div>
-  </div>
+</div>
+</div></details>
 
-  <h2 class="part" id="cloison">Les travaux en détail</h2>
-  <p><strong>Point 0</strong> : l'angle entre la cloison et le mur de droite de la cuisine. Tout se mesure depuis ce point : 650 gardés + 637 neufs = <strong>1 287</strong>, la longueur du futur meuble d'angle.</p>
-  <div class="view">
-    <div class="cap"><h2>Les autres angles</h2><span>Rouge : à retirer. Bleu : muret neuf, lisse comprise.</span></div>
+<details class="sec safe" id="avant" open><summary><h2 class="part"><b class="num">2</b>Avant de commencer</h2></summary><div class="band">
+<p class="hint">Toucher un plan ou une photo pour l'agrandir.</p><section class="check" style="margin-top:24px">
+    <h2>À vérifier</h2>
+    <ul>
+      <li><strong>Câbles</strong> : couper le courant, passer le détecteur sur les deux faces. Déplacer toute prise ou interrupteur au-dessus de 995.</li>
+      <li><strong>Tuyaux du radiateur</strong> : peut-être dans la dalle. Les repérer avant de percer. Au moindre doute, <strong>ne pas percer</strong> : coller le rail (colle PU) sur la dalle nue.</li>
+      <li><strong>Stabilité</strong> : ne pas s'appuyer sur le muret avant la pose du meuble d'angle.</li>
+      <li><strong>Longueur réelle</strong> de la cloison à mesurer (plan : 650). Muret neuf = 1 287 − cette longueur.</li>
+    </ul>
+  </section><div class="view">
+    <div class="cap"><h2>Plan coté, vu depuis le salon</h2><span>Hachures : muret neuf. Rouge : partie à enlever.</span></div>
+    <div class="scroll"><svg id="p4" viewBox="-1180 -2700 2980 3150" role="img" aria-label="Élévation de la cloison à couper et du muret neuf"></svg></div>
+  </div><p><strong>Point 0</strong> : l'angle entre la cloison et le mur de droite de la cuisine. Tout se mesure depuis ce point : 650 gardés + 637 neufs = <strong>1 287</strong>, la longueur du futur meuble d'angle.</p><div class="view">
+    <div class="cap"><h2>Les autres angles</h2><span>Rouge : à retirer. Bleu : muret neuf, lisse comprise.</span></div>
     <div class="photos">
     <figure><img src="cloison-2.jpg?v=2" width="1080" height="1440" loading="lazy" alt="Cloison vue du salon de biais, partie haute à retirer en rouge, muret neuf en bleu"><figcaption>Depuis le salon, de biais</figcaption></figure>
     <figure><img src="cloison-3.jpg?v=2" width="1080" height="1440" loading="lazy" alt="Cloison vue de la cuisine de biais, partie haute à retirer en rouge, muret neuf en bleu"><figcaption>Depuis la cuisine, de biais</figcaption></figure>
-    <figure><img src="cloison-4.jpg?v=2" width="1080" height="1440" loading="lazy" alt="Cloison vue de la cuisine, partie haute à retirer en rouge, muret neuf en bleu, prise en jaune"><figcaption>Depuis la cuisine, de face. Jaune : prise à prévoir</figcaption></figure>
+    <figure><img src="cloison-4.jpg?v=2" width="1080" height="1440" loading="lazy" alt="Cloison vue de la cuisine, partie haute à retirer en rouge, muret neuf en bleu, prise en jaune"><figcaption>Depuis la cuisine, de face. Jaune : prise à prévoir</figcaption></figure>
     </div>
     <ul class="tight">
-      <li>Tracés indicatifs : <strong>les mesures sur place font foi</strong>.</li>
+      <li>Tracés indicatifs : <strong>les mesures sur place font foi</strong>.</li>
       <li>Côté salon, le mur à gauche du rouge <strong>reste</strong>. Mesurer côté cuisine, reporter côté salon depuis le bout libre.</li>
     </ul>
   </div>
-<p class="hint">Toucher un plan ou une photo pour l'agrandir.</p>
-  <div class="view">
-    <div class="cap"><h2>Plan coté, vu depuis le salon</h2><span>Hachures : muret neuf. Rouge : partie à enlever.</span></div>
-    <div class="scroll"><svg id="p4" viewBox="-1180 -2700 2980 3150" role="img" aria-label="Élévation de la cloison à couper et du muret neuf"></svg></div>
-  </div>
-  <section class="check" style="margin-top:24px">
-    <h2>Avant de couper et de percer</h2>
-    <ul>
-      <li><strong>Câbles</strong> : couper le courant, passer le détecteur sur les deux faces. Déplacer toute prise ou interrupteur au-dessus de 995.</li>
-      <li><strong>Tuyaux du radiateur</strong> : peut-être dans la dalle. Les repérer avant de percer. Au moindre doute, <strong>ne pas percer</strong> : coller le rail (colle PU) sur la dalle nue.</li>
-      <li><strong>Stabilité</strong> : ne pas s'appuyer sur le muret avant la pose du meuble d'angle.</li>
-      <li><strong>Longueur réelle</strong> de la cloison à mesurer (plan : 650). Muret neuf = 1 287 − cette longueur.</li>
-    </ul>
-  </section>
-  <div class="two" style="margin-top:28px">
-    <div>
-      <h2>1. Couper le haut</h2>
+</div></details>
+
+<details class="sec red" id="couper" open><summary><h2 class="part"><b class="num">3</b>Couper le haut</h2></summary><div class="band">
+<div class="two">
+<div>
+      
       <ol class="steps">
         <li>Protéger sol et radiateur. Déposer la plinthe du bout.</li>
         <li>Tracer à <strong>995 du sol</strong>, de niveau, sur les deux faces.</li>
-        <li>Couper : le trait, la verticale au point 0, puis sous le plafond.</li>
+        <li>Couper : le trait, la verticale au point 0, puis sous le plafond.</li>
         <li>Retirer le haut et le rail du plafond. Reboucher.</li>
-        <li><strong>Renfort</strong> : vider le carton sur 45 de profondeur, y coller un tasseau d'environ 35 × 45, visser à travers les plaques tous les 200.</li>
+        <li><strong>Renfort</strong> : vider le carton sur 45 de profondeur, y coller un tasseau d'environ 35 × 45, visser à travers les plaques tous les 200.</li>
       </ol>
     </div>
-    <div>
-      <h2>2. Monter le muret</h2>
-      <ol class="steps">
-        <li>Tracer dans l'alignement, jusqu'à <strong>1 287 du point 0</strong>.</li>
-        <li>Découper le lino sous le rail. Garder les chutes.</li>
-        <li><strong>Ossature 30 × 45</strong> (30 + 2 × 12,5 = 55) : rail fixé à la dalle, 3 montants. L'arrêter 12,5 avant le bout.</li>
-        <li><strong>Renforts</strong> : entretoises à mi-hauteur, équerre au pied du bout libre si on peut percer.</li>
-        <li><strong>Prise</strong> : passer la gaine, puis photographier montants et gaine avec un mètre.</li>
-        <li><strong>BA 13 haute dureté</strong> : deux faces et bout. Cornière d'angle.</li>
-        <li><strong>Lisse</strong> sur les 1 287, collée et vissée. Dessus à 1 040, de niveau.</li>
-        <li>Bandes, enduit, plinthes, raccord de lino.</li>
-      </ol>
-    </div>
-  </div>
-  <div class="two" style="margin-top:28px">
-    <div>
-      <h2>Prise du robot</h2>
-      <ul class="tight">
-        <li>16 A, côté cuisine. Axe à <strong>960 du sol</strong>, <strong>400 du bout libre</strong>.</li>
-        <li>Boîte de <strong>40 de profondeur maximum</strong>.</li>
-        <li>Ligne à définir par l'électricien, avant les plaques.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>Pourquoi ça tient</h2>
-      <ul class="tight">
-        <li>Partie neuve : les <strong>montants en bois</strong> portent le bar, pas le plâtre.</li>
-        <li>Partie gardée : le <strong>tasseau de renfort</strong> répartit l'effort. Ne pas le sauter.</li>
-        <li>Contre le basculement : meuble d'angle vissé dans les montants, puis 3 cales en acier sous le bar.</li>
-      </ul>
-    </div>
-  </div>
-  <div style="max-width:860px">
-    <div class="view">
+<div class="view">
       <div class="cap"><h2>Le renfort en coupe</h2></div>
       <div class="scroll"><svg id="p5" viewBox="-240 -375 900 435" role="img" aria-label="Coupe du tasseau encastré en tête de cloison"></svg></div>
     </div>
-  </div>
-  <div class="two" style="margin-top:28px">
-    <div>
+</div>
+</div></details>
+
+<details class="sec blue" id="muret" open><summary><h2 class="part"><b class="num">4</b>Monter le muret</h2></summary><div class="band">
+<div class="two">
+<div>
+      
+      <ol class="steps">
+        <li>Tracer dans l'alignement, jusqu'à <strong>1 287 du point 0</strong>.</li>
+        <li>Découper le lino sous le rail. Garder les chutes.</li>
+        <li><strong>Ossature 30 × 45</strong> (30 + 2 × 12,5 = 55) : rail fixé à la dalle, 3 montants. L'arrêter 12,5 avant le bout.</li>
+        <li><strong>Renforts</strong> : entretoises à mi-hauteur, équerre au pied du bout libre si on peut percer.</li>
+        <li><strong>Prise</strong> : passer la gaine, puis photographier montants et gaine avec un mètre.</li>
+        <li><strong>BA 13 haute dureté</strong> : deux faces et bout. Cornière d'angle.</li>
+        <li><strong>Lisse</strong> sur les 1 287, collée et vissée. Dessus à 1 040, de niveau.</li>
+        <li>Bandes, enduit, plinthes, raccord de lino.</li>
+      </ol>
+    </div>
+<div class="stackcol"><div>
+      <h2>Prise du robot</h2>
+      <ul class="tight">
+        <li>16 A, côté cuisine. Axe à <strong>960 du sol</strong>, <strong>400 du bout libre</strong>.</li>
+        <li>Boîte de <strong>40 de profondeur maximum</strong>.</li>
+        <li>Ligne à définir par l'électricien, avant les plaques.</li>
+      </ul>
+    </div><div>
+      <h2>Pourquoi ça tient</h2>
+      <ul class="tight">
+        <li>Partie neuve : les <strong>montants en bois</strong> portent le bar, pas le plâtre.</li>
+        <li>Partie gardée : le <strong>tasseau de renfort</strong> répartit l'effort. Ne pas le sauter.</li>
+        <li>Contre le basculement : meuble d'angle vissé dans les montants, puis 3 cales en acier sous le bar.</li>
+      </ul>
+    </div></div>
+</div>
+</div></details>
+
+<details class="sec " id="materiel" open><summary><h2 class="part"><b class="num">5</b>Matériel et outils</h2></summary><div class="band">
+<div class="two">
+<div>
       <h2>Matériel</h2>
       <table class="stack">
         <thead><tr><th>Pièce</th><th>Qté</th><th>Détail</th></tr></thead>
         <tbody>
-          <tr><td>Tasseaux sapin</td><td class="n">5 m</td><td>30 × 45. Rail bas 624, 3 montants de 950, 2 entretoises.</td></tr>
-          <tr><td>Plaque BA 13 haute dureté</td><td class="n">1</td><td>120 × 250, à recouper : 2 × (637 × 995) et le bout.</td></tr>
-          <tr><td>Lisse de tête</td><td class="n">1</td><td>1 287 × 55 × 45.</td></tr>
-          <tr><td>Équerre métallique</td><td class="n">1</td><td>50 × 50, pied du bout libre.</td></tr>
-          <tr><td>Prise</td><td class="n">1</td><td>16 A, boîte de 40, gaine.</td></tr>
-          <tr><td>Chevilles sol</td><td class="n">3</td><td>Béton Ø 6, vis 6 × 60.</td></tr>
-          <tr><td>Vis bois</td><td class="n">10</td><td>5 × 70 : montant, lisse.</td></tr>
+          <tr><td>Tasseaux sapin</td><td class="n">5 m</td><td>30 × 45. Rail bas 624, 3 montants de 950, 2 entretoises.</td></tr>
+          <tr><td>Plaque BA 13 haute dureté</td><td class="n">1</td><td>120 × 250, à recouper : 2 × (637 × 995) et le bout.</td></tr>
+          <tr><td>Lisse de tête</td><td class="n">1</td><td>1 287 × 55 × 45.</td></tr>
+          <tr><td>Équerre métallique</td><td class="n">1</td><td>50 × 50, pied du bout libre.</td></tr>
+          <tr><td>Prise</td><td class="n">1</td><td>16 A, boîte de 40, gaine.</td></tr>
+          <tr><td>Chevilles sol</td><td class="n">3</td><td>Béton Ø 6, vis 6 × 60.</td></tr>
+          <tr><td>Vis bois</td><td class="n">10</td><td>5 × 70 : montant, lisse.</td></tr>
           <tr><td>Vis plaque</td><td class="n">40</td><td>TTPC 25.</td></tr>
-          <tr><td>Cornière d'angle</td><td class="n">1</td><td>1 m, bout libre.</td></tr>
+          <tr><td>Cornière d'angle</td><td class="n">1</td><td>1 m, bout libre.</td></tr>
           <tr><td>Finitions</td><td class="n">—</td><td>Bande à joint, enduit, colle PU, peinture.</td></tr>
         </tbody>
       </table>
     </div>
-    <div>
+<div>
       <h2>Outils</h2>
       <p>Détecteur de câbles, laser, mètre. Scie oscillante (lame plâtre) ou scie à plaque, cutter. Visseuse, perforateur. Aspirateur, masque FFP2, lunettes, bâche.</p>
     </div>
-  </div>
-
-  <h2 class="part" id="bar">Le bar, posé plus tard</h2>
-  <p>Fait par nous, après la cuisine. Plateau chêne de 1 285 × 315, dessus à 1 078.</p>
 </div>
+</div></details>
 
-<details class="band more">
+<details class="sec later" id="bar" open><summary><h2 class="part"><b class="num">6</b>Plus tard : le bar</h2></summary><div class="band">
+<p>Fait par nous, après la cuisine. Plateau chêne de 1 285 × 315, dessus à 1 078.</p><details class="more">
   <summary>Voir les plans et le montage du bar</summary>
   <section class="check" style="margin-top:24px">
     <h2>À mesurer avant de couper le plateau</h2>
     <ul>
-      <li><strong>Longueur du muret</strong> (650 existants + 637 neufs), du point 0 au bout libre. Le plan suppose 1 287 ; le plateau se coupe à la mesure réelle moins 2.</li>
-      <li><strong>Épaisseur du muret</strong>. Mesurée : 55. Profondeur du plateau = 100 côté salon + 55 + 160 côté cuisine = 315.</li>
-      <li><strong>Hauteur du muret fini</strong>, dessus de la lisse comprise. Le plan suppose 1 040.</li>
+      <li><strong>Longueur du muret</strong> (650 existants + 637 neufs), du point 0 au bout libre. Le plan suppose 1 287 ; le plateau se coupe à la mesure réelle moins 2.</li>
+      <li><strong>Épaisseur du muret</strong>. Mesurée : 55. Profondeur du plateau = 100 côté salon + 55 + 160 côté cuisine = 315.</li>
+      <li><strong>Hauteur du muret fini</strong>, dessus de la lisse comprise. Le plan suppose 1 040.</li>
       <li><strong>Hauteur du plan de travail</strong> de la cuisine posé. Le plan suppose 918. La hauteur des cales = muret − plan de travail (ici 122).</li>
-      <li><strong>Début du muret</strong> par rapport au mur de la salle de bain. Le radiateur est relevé (début à 1 990 du mur de la salle de bain, 630 × 700, dessus à 880) ; le plan suppose que le muret commence à 2 200 de ce mur (510 − 290 sur le plan de l'appartement), donc le radiateur démarre 210 avant le muret.</li>
+      <li><strong>Début du muret</strong> par rapport au mur de la salle de bain. Le radiateur est relevé (début à 1 990 du mur de la salle de bain, 630 × 700, dessus à 880) ; le plan suppose que le muret commence à 2 200 de ce mur (510 − 290 sur le plan de l'appartement), donc le radiateur démarre 210 avant le muret.</li>
     </ul>
   </section>
 
@@ -314,30 +349,31 @@ details.band[open]{padding-bottom:clamp(24px,4vw,48px)}
         <li>Attendre que la cuisine IKEA soit posée, plan de travail compris, puis relever les mesures du cadre rouge ci-dessus.</li>
         <li>Couper le plateau <span class="rep">A</span> à la longueur mesurée moins 2 et à 315 de profondeur. Arrondir les deux angles côté salon (rayon 10), casser toutes les arêtes, poncer au grain 180.</li>
         <li>Huiler le plateau sur <strong>toutes les faces</strong>, dessous compris, pour qu'il ne tuile pas. Trois couches, même huile que le plan de travail.</li>
-        <li>Faire les 3 cales <span class="rep">C</span> : tube coupé à la hauteur mesurée moins 8 (épaisseur des deux platines), platines soudées haut et bas, peinture noir mat.</li>
-        <li>Poser le plateau à blanc sur le muret, en butée contre la cloison pleine hauteur. Tracer l'emplacement des cales sur le plan de travail : axes à 180, 643 et 1 110 de la cloison pleine hauteur, bord à 100 du muret.</li>
-        <li>Visser les platines basses dans le plan de travail avec des vis 4 × 25. Elles ne doivent pas traverser le plan de 38.</li>
-        <li>Visser le plateau dans la lisse <span class="rep">B</span> par le dessus : vis 5 × 60 tous les 250 environ, avant-trou, têtes noyées sous des bouchons chêne Ø 10 collés et arasés.</li>
-        <li>Visser les platines hautes sous le plateau, vis 4 × 25 (pas plus long que 30, le plateau fait 38).</li>
+        <li>Faire les 3 cales <span class="rep">C</span> : tube coupé à la hauteur mesurée moins 8 (épaisseur des deux platines), platines soudées haut et bas, peinture noir mat.</li>
+        <li>Poser le plateau à blanc sur le muret, en butée contre la cloison pleine hauteur. Tracer l'emplacement des cales sur le plan de travail : axes à 180, 643 et 1 110 de la cloison pleine hauteur, bord à 100 du muret.</li>
+        <li>Visser les platines basses dans le plan de travail avec des vis 4 × 25. Elles ne doivent pas traverser le plan de 38.</li>
+        <li>Visser le plateau dans la lisse <span class="rep">B</span> par le dessus : vis 5 × 60 tous les 250 environ, avant-trou, têtes noyées sous des bouchons chêne Ø 10 collés et arasés.</li>
+        <li>Visser les platines hautes sous le plateau, vis 4 × 25 (pas plus long que 30, le plateau fait 38).</li>
         <li>Fixer l'équerre <span class="rep">D</span> sous le plateau, sur le chant de la cloison pleine hauteur, avec 2 chevilles Molly.</li>
-        <li>Joint silicone transparent entre le plateau et la cloison pleine hauteur. Tester : s'appuyer franchement au bord côté salon, rien ne doit bouger.</li>
+        <li>Joint silicone transparent entre le plateau et la cloison pleine hauteur. Tester : s'appuyer franchement au bord côté salon, rien ne doit bouger.</li>
       </ol>
     </div>
     <div>
       <h2>Pourquoi c'est monté comme ça</h2>
-      <p class="warn">La cloison est en <strong>Placopan de 50</strong> (plâtre sur carton alvéolé, notice § 1.4.1) : une console vissée dedans s'arracherait.</p>
-      <p>Le muret <strong>porte par le dessus</strong>. Les 3 cales vissées dans le plan de travail empêchent le plateau de basculer. Objectif : 100 kg au bord.</p>
-      <p>Niche de 122 sous le débord cuisine, pour épices et huiles : 160 de plan de travail en moins.</p>
+      <p class="warn">La cloison est en <strong>Placopan de 50</strong> (plâtre sur carton alvéolé, notice § 1.4.1) : une console vissée dedans s'arracherait.</p>
+      <p>Le muret <strong>porte par le dessus</strong>. Les 3 cales vissées dans le plan de travail empêchent le plateau de basculer. Objectif : 100 kg au bord.</p>
+      <p>Niche de 122 sous le débord cuisine, pour épices et huiles : 160 de plan de travail en moins.</p>
     </div>
   </div>
 </details>
+</div></details>
 
-<div class="band">
-  <h2 class="part" id="cuisine">La cuisine IKEA, pour information</h2>
+<details class="sec later" id="cuisine" open><summary><h2 class="part"><b class="num">7</b>Plus tard : la cuisine IKEA</h2></summary><div class="band">
+
   <p>Posée après le muret. <a href="https://kitchen.planner.ikea.com/fr/fr/planner/9CD1C88D-E689-460D-A60F-0C321D0E6D85/">Ouvrir dans le planner IKEA</a>, de préférence sur PC.</p>
   <section class="sum">
-    <div><b>Mur de droite</b> : meuble d'angle ME 189, plaque induction, four, frigo 600 (niche 615 × 1 880).</div>
-    <div><b>Façade</b> : évier KILSVIKEN 72 × 46, lave-vaisselle sous l'égouttoir, deux meubles hauts, placard technique.</div>
+    <div><b>Mur de droite</b> : meuble d'angle ME 189, plaque induction, four, frigo 600 (niche 615 × 1 880).</div>
+    <div><b>Façade</b> : évier KILSVIKEN 72 × 46, lave-vaisselle sous l'égouttoir, deux meubles hauts, placard technique.</div>
   </section>
 
   <div class="view">
@@ -367,7 +403,7 @@ details.band[open]{padding-bottom:clamp(24px,4vw,48px)}
   <summary>Voir les élévations, l'électricité et la fixation du meuble d'angle</summary>
   <div class="two">
     <div class="view">
-      <div class="cap"><h2>Élévation du mur droit</h2><span>Angle, plaque, four, frigo. Panneau entre four et frigo : 62 × 220 dans la liste IKEA, à recouper à 1 880 sous ME 303.</span></div>
+      <div class="cap"><h2>Élévation du mur droit</h2><span>Angle, plaque, four, frigo. Panneau entre four et frigo : 62 × 220 dans la liste IKEA, à recouper à 1 880 sous ME 303.</span></div>
       <div class="scroll"><svg id="p2" viewBox="-450 -2750 3350 3050" role="img" aria-label="Élévation du mur droit"></svg></div>
     </div>
     <div class="view">
@@ -381,19 +417,19 @@ details.band[open]{padding-bottom:clamp(24px,4vw,48px)}
     <div>
       <h2>Électricité prévue (notice § 2.9.3.3)</h2>
       <ul class="tight">
-        <li>Boîte 32 A + T pour la plaque : raccordement direct, à placer <strong>sous la plaque</strong>.</li>
-        <li>3 prises 20 A : lave-vaisselle, four, lave-linge.</li>
-        <li>Hotte, micro-ondes (prise à prévoir <strong>dans ME 399 vers 1,50 m</strong>), frigo en plinthe.</li>
-        <li>4 prises 16 A à 1,10 m : découper la crédence autour.</li>
+        <li>Boîte 32 A + T pour la plaque : raccordement direct, à placer <strong>sous la plaque</strong>.</li>
+        <li>3 prises 20 A : lave-vaisselle, four, lave-linge.</li>
+        <li>Hotte, micro-ondes (prise à prévoir <strong>dans ME 399 vers 1,50 m</strong>), frigo en plinthe.</li>
+        <li>4 prises 16 A à 1,10 m : découper la crédence autour.</li>
         <li>Alimentation des LED sous les meubles hauts à prévoir.</li>
       </ul>
     </div>
     <div>
       <h2>Encore à vérifier</h2>
       <ul class="tight">
-        <li>Plafond à 2 490 partout, murs d'équerre.</li>
+        <li>Plafond à 2 490 partout, murs d'équerre.</li>
         <li>Arrivées d'eau et évacuation sous l'évier.</li>
-        <li>Notice du frigo : jeu de ventilation (30 au-dessus aujourd'hui).</li>
+        <li>Notice du frigo : jeu de ventilation (30 au-dessus aujourd'hui).</li>
         <li>Les mesures des deux cadres rouges ci-dessus.</li>
       </ul>
     </div>
@@ -403,9 +439,10 @@ details.band[open]{padding-bottom:clamp(24px,4vw,48px)}
       <div class="cap"><h2>Meuble d'angle vissé</h2><span>Vue de dessus, au niveau du meuble.</span></div>
       <div class="scroll"><svg id="p6" viewBox="-480 -330 2020 1130" role="img" aria-label="Vue de dessus des vis du meuble d'angle"></svg></div>
     </div>
-  <p><strong>ME 189</strong> : 2 vis + chevilles dans le mur de droite, 2 vis 4 × 40 à travers le fond dans les montants du muret.</p>
+  <p><strong>ME 189</strong> : 2 vis + chevilles dans le mur de droite, 2 vis 4 × 40 à travers le fond dans les montants du muret.</p>
   </details>
-</div>
+
+</div></details>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -667,7 +704,7 @@ function three(){
     for(const k in names)document.getElementById(names[k]).setAttribute('aria-pressed',k===n);}
   cam.position.set(...views.salon.p.map(M)); ctl.target.set(...views.salon.t.map(M));
   for(const k in names)document.getElementById(names[k]).addEventListener('click',()=>go(k));
-  const bl=document.getElementById('b-lbl');let lblOn=stage.clientWidth>=640;bl.setAttribute('aria-pressed',lblOn);
+  const bl=document.getElementById('b-lbl');let lblOn=innerWidth>=640;bl.setAttribute('aria-pressed',lblOn);
   bl.addEventListener('click',()=>{lblOn=!lblOn;bl.setAttribute('aria-pressed',lblOn);});
   // zoom par boutons, retour a la vue de depart
   let cur='salon';
@@ -678,7 +715,7 @@ function three(){
   document.getElementById('z-0').addEventListener('click',()=>go(cur));
   ctl.addEventListener('start',()=>{anim=null;});
   // tactile : la page defile normalement tant que la 3D n'est pas activee
-  if(matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0&&stage.clientWidth<640){
+  if(matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0&&innerWidth<640){
     const b=document.getElementById('t3d');b.hidden=false;
     const lock=on=>{ctl.enabled=!on;canvas.style.touchAction=stage.style.touchAction=on?'auto':'none';b.textContent=on?'Toucher pour tourner la 3D':'Terminé';b.classList.toggle('on',!on);};
     b.addEventListener('click',()=>lock(ctl.enabled));lock(true);
@@ -690,12 +727,13 @@ function three(){
   document.getElementById('b-nobar').addEventListener('click',()=>setBar(false));
   setBar(true);
 
-  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
   new ResizeObserver(resize).observe(stage); resize();
   const v=new THREE.Vector3();
   function loop(now){
     if(anim){const k=reduce?1:Math.min(1,(now-anim.t0)/700),e=1-Math.pow(1-k,3);
       cam.position.lerpVectors(anim.p0,anim.p,e);ctl.target.lerpVectors(anim.q0,anim.q,e);if(k>=1)anim=null;}
+    if(!stage.clientWidth){requestAnimationFrame(loop);return;}
     ctl.update();renderer.render(scene,cam);
     const w=stage.clientWidth,h=stage.clientHeight;
     const used=[];
@@ -904,6 +942,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <dialog class="vw" id="vw" aria-label="Vue agrandie"><div class="pan" tabindex="0"></div><div class="tools"><button data-z="1.35" aria-label="Zoomer">+</button><button data-z="0.74" aria-label="Dézoomer">−</button><button class="x" data-x>Fermer</button></div></dialog>
 <script>
 (()=>{
+  const links=[...document.querySelectorAll('.nav a')];
+  const secs=[...document.querySelectorAll('.sec')],all=document.getElementById('all'),small=matchMedia('(max-width:760px)').matches;
+  // telephone : apercu et securite ouverts, le reste se deplie
+  if(small){secs.slice(2).forEach(x=>x.open=false);document.querySelector('#bar .more').open=true;}
+  const lab=()=>{all.textContent=secs.every(x=>x.open)?'Tout fermer':'Tout ouvrir';};
+  all.addEventListener('click',()=>{const o=!secs.every(x=>x.open);secs.forEach(x=>x.open=o);});
+  secs.forEach(x=>x.addEventListener('toggle',()=>{lab();mark();}));lab();
+  let last;
+  function mark(){let c=secs[0];for(const x of secs)if(x.getBoundingClientRect().top<Math.min(innerHeight*.35,200))c=x;if(c===last)return;last=c;
+    for(const a of links){const on=a.hash==='#'+c.id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2});}}}
+  let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;mark();});}},{passive:true});mark();
+  const show=h=>{const x=h&&document.getElementById(h.slice(1));if(x&&x.classList.contains('sec')){x.open=true;x.scrollIntoView();}};
+  for(const a of links)a.addEventListener('click',e=>{e.preventDefault();show(a.hash);});
+  if(location.hash)show(location.hash);
   const d=document.getElementById('vw'),pan=d.querySelector('.pan');let el,w,m;
   const set=(n,cx,cy)=>{const W=pan.clientWidth,o=w;w=Math.min(W*6,Math.max(m,n));const k=w/o;
     const x=pan.scrollLeft+W/2,y=pan.scrollTop+pan.clientHeight/2;el.style.width=w+'px';pan.scrollLeft=x*k-W/2;pan.scrollTop=y*k-pan.clientHeight/2;};
