@@ -97,6 +97,22 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
 .photos{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1000px){.photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.ba,.photos{grid-template-columns:minmax(0,1fr)}}
+.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:8px;z-index:2}
+.zoom button,.vw button{font:600 24px/1 "Source Sans 3",system-ui,sans-serif;width:48px;height:48px;border-radius:4px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.zoom button:focus-visible,.vw button:focus-visible,.touch3d:focus-visible{outline:2px solid var(--dim);outline-offset:2px}
+.touch3d{position:absolute;left:10px;bottom:10px;z-index:2;font:600 15px "Source Sans 3",system-ui,sans-serif;min-height:48px;padding:0 14px;border-radius:4px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.touch3d[hidden]{display:none}
+.touch3d.on{background:var(--dim);color:#fff}
+.scroll,.ba img,.photos img{cursor:zoom-in}
+.vw{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--paper);color:var(--ink)}
+.vw::backdrop{background:var(--paper)}
+.vw .pan{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:76px}
+.vw .pan>*{display:block;height:auto;max-width:none;margin:0 auto}
+.vw .tools{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;background:var(--bg);border-top:1px solid var(--line)}
+.vw .tools .x{width:auto;padding:0 18px;font-size:16px;background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.scroll{overflow:hidden}.scroll svg{min-width:0}}
+@media(max-width:600px){.stage{aspect-ratio:1/1}table{font-size:15px}
+.stack.who tr{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:12px}.stack.who td{padding:0}.stack.who td::before{content:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -166,7 +182,7 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
       <li>Le radiateur reste en place, juste sous la coupe : le protéger.</li>
     </ul>
   </div>
-<p class="hint">Sur téléphone, faire glisser les plans de côté ou zoomer à deux doigts.</p>
+<p class="hint">Toucher un plan ou une photo pour l'agrandir.</p>
   <div class="view">
     <div class="cap"><h2>Plan coté, vu depuis le salon</h2><span>Hachures : muret neuf. Rouge : partie à enlever.</span></div>
     <div class="scroll"><svg id="p4" viewBox="-1180 -2700 2980 3150" role="img" aria-label="Élévation de la cloison à couper et du muret neuf"></svg></div>
@@ -339,7 +355,7 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
   </section>
 
   <div class="view">
-    <div class="cap"><h2>Vue 3D de la cuisine</h2><span>Glisser pour tourner, molette ou pincer pour zoomer.</span></div>
+    <div class="cap"><h2>Vue 3D de la cuisine</h2><span>Glisser pour tourner, + et − pour zoomer.</span></div>
     <div class="bar" role="group" aria-label="Options 3D">
       <button id="b-bar" aria-pressed="true">Avec mini-bar</button>
       <button id="b-nobar" aria-pressed="false">Sans mini-bar</button>
@@ -350,7 +366,9 @@ ol.steps li::marker{font-family:"Archivo Narrow",sans-serif;font-weight:700}
       <span class="sep"></span>
       <button id="b-lbl" aria-pressed="true">Étiquettes</button>
     </div>
-    <div class="stage" id="stage"><canvas id="c3d" aria-label="Maquette 3D de la cuisine"></canvas><p class="load" id="load">Chargement de la 3D…</p></div>
+    <div class="stage" id="stage"><canvas id="c3d" aria-label="Maquette 3D de la cuisine"></canvas><p class="load" id="load">Chargement de la 3D…</p>
+      <div class="zoom" role="group" aria-label="Zoom 3D"><button id="z-in" aria-label="Zoomer">+</button><button id="z-out" aria-label="Dézoomer">−</button><button id="z-0" aria-label="Revenir à la vue de départ">↺</button></div>
+      <button class="touch3d" id="t3d" hidden>Toucher pour tourner la 3D</button></div>
     <p class="small">Meubles d'après le planner IKEA, à quelques centimètres près. Le radiateur est placé d'après les mesures relevées sur place.</p>
   </div>
 
@@ -651,15 +669,32 @@ function three(){
   label('mini-bar chêne, dessus 1 078',2250,1120,-132,'oak',true);
   label('cales acier',1790,970,200,'st',true);
 
-  const views={salon:{p:[3500,1700,-2700],t:[1900,900,700]},cuis:{p:[900,1600,2250],t:[2500,1000,300]},top:{p:[1700,7600,900],t:[1700,0,700]}};
+  const prio=['mini-bar','muret neuf','plaque','évier','frigo','cloison'],rk=l=>{const i=prio.findIndex(t=>l.el.textContent.startsWith(t));return i<0?99:i;};labels.sort((a,b)=>rk(a)-rk(b));
+
+  const views={salon:{p:[3084,2230,-2646],t:[1900,900,700]},cuis:{p:[900,1600,2250],t:[2500,1000,300]},top:{p:[1700,7600,900],t:[1700,0,700]}};
   const names={salon:'c-salon',cuis:'c-cuis',top:'c-top'};
   let anim=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(n){const v=views[n];anim={t0:performance.now(),p0:cam.position.clone(),q0:ctl.target.clone(),p:new THREE.Vector3(...v.p.map(M)),q:new THREE.Vector3(...v.t.map(M))};
+  function go(n){cur=n;const v=views[n];anim={t0:performance.now(),p0:cam.position.clone(),q0:ctl.target.clone(),p:new THREE.Vector3(...v.p.map(M)),q:new THREE.Vector3(...v.t.map(M))};
     for(const k in names)document.getElementById(names[k]).setAttribute('aria-pressed',k===n);}
   cam.position.set(...views.salon.p.map(M)); ctl.target.set(...views.salon.t.map(M));
   for(const k in names)document.getElementById(names[k]).addEventListener('click',()=>go(k));
   const bl=document.getElementById('b-lbl');let lblOn=stage.clientWidth>=640;bl.setAttribute('aria-pressed',lblOn);
   bl.addEventListener('click',()=>{lblOn=!lblOn;bl.setAttribute('aria-pressed',lblOn);});
+  // zoom par boutons, retour a la vue de depart
+  let cur='salon';
+  function zoom(f){const q=ctl.target.clone(),d=cam.position.clone().sub(q);d.setLength(Math.min(ctl.maxDistance,Math.max(ctl.minDistance,d.length()*f)));
+    anim={t0:performance.now(),p0:cam.position.clone(),q0:q,p:q.clone().add(d),q:q.clone()};}
+  document.getElementById('z-in').addEventListener('click',()=>zoom(.78));
+  document.getElementById('z-out').addEventListener('click',()=>zoom(1.28));
+  document.getElementById('z-0').addEventListener('click',()=>go(cur));
+  ctl.addEventListener('start',()=>{anim=null;});
+  // tactile : la page defile normalement tant que la 3D n'est pas activee
+  if(matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0&&stage.clientWidth<640){
+    const b=document.getElementById('t3d');b.hidden=false;
+    const lock=on=>{ctl.enabled=!on;canvas.style.touchAction=stage.style.touchAction=on?'auto':'none';b.textContent=on?'Toucher pour tourner la 3D':'Terminé';b.classList.toggle('on',!on);};
+    b.addEventListener('click',()=>lock(ctl.enabled));lock(true);
+    new IntersectionObserver(e=>{if(!e[0].isIntersecting)lock(true);}).observe(stage);
+  }
   function setBar(on){bar.visible=on;document.getElementById('b-bar').setAttribute('aria-pressed',on);document.getElementById('b-nobar').setAttribute('aria-pressed',!on);
     for(const l of labels)if(l.bar)l.el.hidden=!on;}
   document.getElementById('b-bar').addEventListener('click',()=>setBar(true));
@@ -674,9 +709,12 @@ function three(){
       cam.position.lerpVectors(anim.p0,anim.p,e);ctl.target.lerpVectors(anim.q0,anim.q,e);if(k>=1)anim=null;}
     ctl.update();renderer.render(scene,cam);
     const w=stage.clientWidth,h=stage.clientHeight;
+    const used=[];
     for(const l of labels){if(!lblOn){l.el.style.display='none';continue;}if(l.bar&&!bar.visible)continue;v.copy(l.p).project(cam);
       const vis=v.z<1&&Math.abs(v.x)<1.02&&Math.abs(v.y)<1.02;l.el.style.display=vis?'':'none';
-      if(vis){l.el.style.left=((v.x+1)/2*w)+'px';l.el.style.top=((1-v.y)/2*h)+'px';}}
+      if(vis){l.el.style.left=((v.x+1)/2*w)+'px';l.el.style.top=((1-v.y)/2*h)+'px';
+        const x=(v.x+1)/2*w,y=(1-v.y)/2*h,a=(l.w||(l.w=l.el.offsetWidth))/2+2,c=13;
+        const hit=used.some(o=>Math.abs(o[0]-x)<o[2]+a&&Math.abs(o[1]-y)<2*c);l.el.style.visibility=hit?'hidden':'';if(!hit)used.push([x,y,a]);}}
     requestAnimationFrame(loop);}
   requestAnimationFrame(loop);
   document.getElementById('load').hidden=true;
@@ -873,6 +911,21 @@ function start(){plan();elevations();cloison();renforts();three();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+</script>
+<dialog class="vw" id="vw" aria-label="Vue agrandie"><div class="pan" tabindex="0"></div><div class="tools"><button data-z="1.35" aria-label="Zoomer">+</button><button data-z="0.74" aria-label="Dézoomer">−</button><button class="x" data-x>Fermer</button></div></dialog>
+<script>
+(()=>{
+  const d=document.getElementById('vw'),pan=d.querySelector('.pan');let el,w,m;
+  const set=(n,cx,cy)=>{const W=pan.clientWidth,o=w;w=Math.min(W*6,Math.max(m,n));const k=w/o;
+    const x=pan.scrollLeft+W/2,y=pan.scrollTop+pan.clientHeight/2;el.style.width=w+'px';pan.scrollLeft=x*k-W/2;pan.scrollTop=y*k-pan.clientHeight/2;};
+  function open(src){el=src.cloneNode(true);el.removeAttribute('id');el.removeAttribute('loading');el.removeAttribute('width');el.removeAttribute('height');
+    pan.replaceChildren(el);d.showModal();const W=pan.clientWidth;m=w=src.tagName==='IMG'?Math.min(W,(pan.clientHeight-76)*src.naturalWidth/src.naturalHeight):W;el.style.width=w+'px';
+    if(src.tagName==='svg')set(Math.max(W,860));pan.scrollLeft=(w-W)/2;pan.scrollTop=0;}
+  for(const b of document.querySelectorAll('.scroll')){b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','Agrandir : '+(b.querySelector('svg').getAttribute('aria-label')||'plan'));
+    const f=()=>open(b.querySelector('svg'));b.addEventListener('click',f);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});}
+  for(const i of document.querySelectorAll('.ba img,.photos img'))i.addEventListener('click',()=>open(i));
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z)set(w*b.dataset.z);else d.close();});
+})();
 </script>
 </body>
 </html>
