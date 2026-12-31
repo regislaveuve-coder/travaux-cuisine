@@ -385,8 +385,8 @@ td,mark{font-variant-numeric:tabular-nums}
     </div>
     <div>
       <h2>Pourquoi c'est monté comme ça</h2>
-      <p class="warn">La cloison est en <strong>Placopan de 50</strong> (plâtre sur carton alvéolé, notice § 1.4.1) : une console vissée dedans s'arracherait.</p>
-      <p>Le muret <strong>porte par le dessus</strong>. Les 3 cales vissées dans le plan de travail empêchent le plateau de basculer. Objectif : 100 kg au bord.</p>
+      <p class="warn">La cloison existante est en <strong>Placopan de 50</strong> (plâtre sur carton alvéolé, notice § 1.4.1) : une console vissée dedans s'arracherait.</p>
+      <p>Le bar <strong>repose sur la lisse et l'armature acier</strong>. Les 3 cales vissées dans le plan de travail empêchent le plateau de basculer. Objectif : 100 kg au bord.</p>
       <p>Niche de 122 sous le débord cuisine, pour épices et huiles : 160 de plan de travail en moins.</p>
     </div>
   </div>
@@ -545,6 +545,7 @@ o+=tx(-150,Y(560),'radiateur',{a:'end',size:28,c:'note'})+tx(-150,Y(525),'(en ar
 o+=dv(Y(1040),Y(880),-260,'160',-137,-137,true);
 // muret + lisse
 o+=R(-27.5,Y(995),55,995,'hat');
+o+=R(-15,Y(995),30,30,'st');
 o+=R(-27.5,Y(1040),55,45,'oak');
 // cuisine
 o+=R(52,Y(80),580,80,'fl');
@@ -559,7 +560,8 @@ o+=tx(-560,Y(1300),'SALON',{size:44})+tx(620,Y(1300),'CUISINE',{size:44});
 // étiquettes
 o+=L(-80,Y(1062),-360,Y(1160),'d')+tx(-370,Y(1170),'plateau chêne 38',{a:'end',size:30});
 o+=L(0,Y(1018),-360,Y(1100),'d')+tx(-370,Y(1092),'lisse 55 × 45',{a:'end',size:30});
-o+=L(0,Y(700),-360,Y(760),'d')+tx(-370,Y(752),'muret Placopan 55',{a:'end',size:30});
+o+=L(0,Y(700),-360,Y(760),'d')+tx(-370,Y(752),'cloison gardée 55',{a:'end',size:30});
+o+=L(0,Y(980),-360,Y(1010),'d')+tx(-370,Y(1002),'tube acier 30 × 30',{a:'end',size:30});
 o+=L(152,Y(980),420,Y(1110),'d')+tx(430,Y(1112),'cale acier 40 × 40',{size:30});
 o+=tx(430,Y(1072),'+ platines 80 × 80 × 4',{size:26,c:'note'});
 o+=L(560,Y(900),700,Y(960),'d')+tx(710,Y(950),'plan de travail 38',{size:30});
