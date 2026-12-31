@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Travaux cloison et cuisine</title>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
 <style>
@@ -12,11 +14,11 @@
    PICTURE: trois vues dessinées à l'encre (dessus, coupe A-A, face salon), plateau en teinte chêne, acier en gris foncé.
    COLOUR and TYPE: papier blanc / encre noire, chêne #b98552, acier #3a3f44, rouge cote #c23b22 ; nuit = encre claire sur bleu-noir. Archivo Narrow (lettrage de plan) + Source Sans 3.
    LAYOUT: cartouche en tête, vérifications avant coupe, vues pleine largeur, puis tableaux et étapes. */
-:root{color-scheme:light dark;
+:root{color-scheme:only light;
 --bg:light-dark(#ffffff,#10151b);--paper:light-dark(#fbfaf7,#151c23);--ink:light-dark(#16191c,#e6eaee);--muted:light-dark(#5a6168,#9aa4ad);
 --line:light-dark(#d5d2cb,#2c3640);--oak:light-dark(#c99560,#b98552);--oakf:light-dark(rgba(201,149,96,.42),rgba(185,133,82,.45));
 --steel:light-dark(#3a3f44,#aab3bb);--dim:light-dark(#c23b22,#ff7a5c);--fill:light-dark(#eceae5,#1f2830);--hatch:light-dark(#9a958b,#5d6973)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
